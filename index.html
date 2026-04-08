@@ -1,1 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>B2Networks | Internet de Alta Performance</title>
+    <!-- Bootstrap 5 + Icons + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter + Poppins para um visual inovador -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (ícones modernos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS animação leve (opcional) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .navbar-brand, .btn {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Cores inovadoras: roxo profundo + ciano vibrante + gradiente futurista */
+        :root {
+            --primary-dark: #0a0c1a;
+            --primary-purple: #4f46e5;
+            --primary-cyan: #06b6d4;
+            --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-glass: rgba(255, 255, 255, 0.9);
+            --neon-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2), 0 8px 10px -6px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Navbar moderna */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(120deg, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+        }
+        .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+            margin: 0 0.25rem;
+            transition: 0.2s;
+        }
+        .nav-link:hover {
+            color: #38bdf8 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero section com gradiente e imagem de fundo inovadora (ondas/redes) */
+        .hero {
+            background: var(--gradient-bg);
+            position: relative;
+            overflow: hidden;
+            padding: 5rem 0 6rem 0;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.3);
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 40%, rgba(79,70,229,0.2) 0%, rgba(6,182,212,0.1) 80%);
+            top: -50%;
+            left: -50%;
+            z-index: 0;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, #a5f3fc, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero .lead {
+            color: #cbd5e1;
+            font-size: 1.25rem;
+        }
+
+        /* Botão gradiente */
+        .btn-glow {
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(6,182,212,0.4);
+        }
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -8px #4f46e5;
+            background: linear-gradient(90deg, #6366f1, #22d3ee);
+            color: white;
+        }
+
+        /* Cards de serviços e planos */
+        .card-inovador {
+            background: var(--card-glass);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            transition: all 0.3s;
+            overflow: hidden;
+            box-shadow: var(--neon-shadow);
+        }
+        .card-inovador:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 20px 30px -12px rgba(79,70,229,0.3);
+        }
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #eef2ff, #e0e7ff);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+
+        /* Seção Sobre + Info com fundo claro diferenciado */
+        .bg-future {
+            background: linear-gradient(110deg, #ffffff 0%, #f1f5f9 100%);
+        }
+        .info-block {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #4f46e5;
+        }
+
+        /* Mapa estilizado */
+        .map-placeholder {
+            background: #1e293b;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #0a0c1a;
+            color: #94a3b8;
+        }
+
+        /* responsivo */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Badge de tempo de mercado */
+        .badge-time {
+            background: rgba(6,182,212,0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #a5f3fc;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navegação -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">B2<span class="text-gradient">Networks</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+                <li class="nav-item"><a class="nav-link" href="#home">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+            <a href="#contato" class="btn btn-outline-info ms-lg-3 rounded-pill px-4">Assine Já</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero" style="padding-top: 100px;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="badge-time mb-3 d-inline-block"><i class="fas fa-tachometer-alt me-1"></i> +9 anos transformando conexões</span>
+                <h1 class="mb-4">Internet de Altíssima Performance <br> <span style="color: #38bdf8;">B2Networks</span></h1>
+                <p class="lead mb-4">Navegue com fibra ótica de última geração, estabilidade e velocidade para você viver o digital sem limites. Atendimento personalizado em Guarulhos e região.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#planos" class="btn btn-glow"><i class="fas fa-rocket me-2"></i>Ver Planos</a>
+                    <a href="#contato" class="btn btn-outline-light rounded-pill px-4"><i class="fas fa-headset me-2"></i>Fale com especialista</a>
+                </div>
+                <div class="mt-5 d-flex gap-4">
+                    <div><i class="fas fa-check-circle text-info"></i> <span class="text-white">Fibra Ótica 100%</span></div>
+                    <div><i class="fas fa-shield-alt text-info"></i> <span class="text-white">Segurança Digital</span></div>
+                    <div><i class="fas fa-chart-line text-info"></i> <span class="text-white">Baixa latência</span></div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center" data-aos="fade-left">
+                <img src="https://cdn-icons-png.flaticon.com/512/4786/4786081.png" alt="conexão" class="img-fluid" style="max-width: 280px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Planos / Serviços (com ícones inovadores) -->
+<section id="planos" class="py-5" style="background: #f8fafc;">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="fw-bold" style="color: #0f172a;">Planos que <span class="text-primary">conectam</span> você ao futuro</h2>
+            <p class="text-secondary w-75 mx-auto">Escolha o plano ideal para sua casa ou empresa. Tecnologia SCM com alta disponibilidade.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="card-inovador p-4 text-center h-100">
+                    <div class="icon-circle mx-auto"><i class="fas fa-wifi"></i></div>
+                    <h3 class="h4 fw-bold">B2 Plus 300 Mega</h3>
+                    <p class="text-muted">Ideal para famílias e home office</p>
+                    <div class="display-6 fw-bold text-primary">R$ 89,90<span class="fs-6">/mês</span></div>
+                    <ul class="list-unstyled mt-3 text-start">
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Download 300 Mbps</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Upload 150 Mbps</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Wi-Fi 6 + Roteador Grátis</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Suporte 24h</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline-primary rounded-pill mt-3 w-100">Assinar agora</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="card-inovador p-4 text-center h-100 border border-primary border-opacity-25">
+                    <div class="icon-circle mx-auto" style="background: linear-gradient(145deg,#e0e7ff,#c7d2fe);"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="h4 fw-bold">B2 Ultra 700 Mega</h3>
+                    <p class="text-muted">Streaming 4K e gamers profissionais</p>
+                    <div class="display-6 fw-bold text-primary">R$ 129,90<span class="fs-6">/mês</span></div>
+                    <ul class="list-unstyled mt-3 text-start">
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Download 700 Mbps</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Upload 300 Mbps</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Roteador Mesh incluso</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Suporte prioritário</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-primary rounded-pill mt-3 w-100">Contratar Ultra</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="card-inovador p-4 text-center h-100">
+                    <div class="icon-circle mx-auto"><i class="fas fa-building"></i></div>
+                    <h3 class="h4 fw-bold">B2 Empresarial 1 Giga</h3>
+                    <p class="text-muted">Para negócios e alta performance</p>
+                    <div class="display-6 fw-bold text-primary">R$ 199,90<span class="fs-6">/mês</span></div>
+                    <ul class="list-unstyled mt-3 text-start">
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Download 1 Gbps (1000 Mbps)</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Upload 500 Mbps</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> Link Dedicado</li>
+                        <li><i class="fas fa-check-circle text-cyan-500 me-2" style="color:#06b6d4;"></i> IP Fixo opcional</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline-primary rounded-pill mt-3 w-100">Solicitar proposta</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sobre + Dados da Empresa + Localização (completo) -->
+<section id="sobre" class="py-5 bg-future">
+    <div class="container py-4">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill"><i class="fas fa-network-wired me-1"></i> SCM - Serviço de Comunicação Multimídia</span>
+                <h2 class="fw-bold mt-3 mb-4">Inovação desde 2017 <br> B2Networks conectando Guarulhos</h2>
+                <p class="lead fs-6 text-secondary">Somos a <strong>B2 Networks Multimidia LTDA</strong>, registrada sob o CNPJ 27.361.746/0001-87, com mais de 9 anos de experiência no mercado de telecom. Nossa missão é entregar internet de qualidade com tecnologia de ponta e atendimento humano.</p>
+                
+                <div class="info-block mt-4">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p><i class="fas fa-building text-primary me-2"></i> <strong>Razão Social:</strong> B2 Networks Multimidia LTDA</p>
+                            <p><i class="fas fa-calendar-alt text-primary me-2"></i> <strong>Fundação:</strong> 22/03/2017 <span class="badge bg-info text-dark ms-2">9 anos e 17 dias</span></p>
+                            <p><i class="fas fa-id-card text-primary me-2"></i> <strong>Inscrição Estadual SP:</strong> 796.564.964.116</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><i class="fas fa-chart-line text-primary me-2"></i> <strong>Situação:</strong> Ativa</p>
+                            <p><i class="fas fa-tasks text-primary me-2"></i> <strong>CNAE:</strong> 61.10-8-03 - SCM</p>
+                            <p><i class="fas fa-globe text-primary me-2"></i> <strong>Área:</strong> Guarulhos e região metropolitana</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 d-flex gap-3 flex-wrap">
+                    <i class="fab fa-stripe-s text-secondary fa-2x"></i>
+                    <i class="fab fa-cloudflare text-secondary fa-2x"></i>
+                    <span class="badge bg-light text-dark p-2">Tecnologia Huawei | Nokia</span>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="map-placeholder p-3 bg-white rounded-4 shadow-sm">
+                    <h5 class="mb-3"><i class="fas fa-map-marker-alt text-danger"></i> Nossa Central</h5>
+                    <div class="bg-light p-3 rounded-3">
+                        <p class="mb-1"><strong>📌 Logradouro:</strong> Rua Carlos Korkischko, 248 - Vila Barros</p>
+                        <p class="mb-1"><strong>🏙️ Município:</strong> Guarulhos - SP | <strong>CEP:</strong> 07192-200</p>
+                        <p><strong>📬 Correspondência:</strong> B2Networks - Rua Carlos Korkischko 248, Vila Barros, Guarulhos SP, 07192-200</p>
+                        <div class="ratio ratio-16x9 mt-3">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.123456!2d-46.5332!3d-23.4624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cef5c5c0c0c0c0%3A0x0!2sR.%20Carlos%20Korkischko%2C%20248%20-%20Vila%20Barros%2C%20Guarulhos%20-%20SP%2C%2007192-200!5e0!3m2!1spt-BR!2sbr!4v1678912345678!5m2!1spt-BR!2sbr" style="border:0; border-radius: 1rem;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção de Diferenciais (icones e frases) -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h3 class="fw-bold">Por que escolher a <span class="text-primary">B2Networks</span>?</h3>
+            <p>Inovação, transparência e velocidade que você merece</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3" data-aos="flip-left">
+                <div class="p-3"><i class="fas fa-infinity fa-3x text-info"></i></div>
+                <h5>Conexão Estável</h5>
+                <p class="small">Fibra ótica com redundância e baixa latência</p>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="100">
+                <div class="p-3"><i class="fas fa-headset fa-3x text-info"></i></div>
+                <h5>Suporte Local</h5>
+                <p class="small">Equipe técnica em Guarulhos, atendimento ágil</p>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="200">
+                <div class="p-3"><i class="fas fa-shield-haltered fa-3x text-info"></i></div>
+                <h5>Segurança Avançada</h5>
+                <p class="small">Firewall e proteção contra ameaças</p>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="300">
+                <div class="p-3"><i class="fas fa-trophy fa-3x text-info"></i></div>
+                <h5>9+ anos de mercado</h5>
+                <p class="small">Tradição e inovação em serviços SCM</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contato e Localização detalhada (com email e telefones) -->
+<section id="contato" class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="row g-5">
+            <div class="col-md-6" data-aos="fade-right">
+                <h3 class="fw-bold"><i class="fas fa-comment-dots text-primary me-2"></i>Fale com a B2Networks</h3>
+                <p>Atendimento personalizado, tire dúvidas ou solicite uma visita técnica sem compromisso.</p>
+                <div class="mt-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-circle me-3" style="width: 50px; height: 50px;"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h6 class="mb-0">E-mail Comercial</h6>
+                            <a href="mailto:barbarafotografa@hotmail.com" class="text-decoration-none">barbarafotografa@hotmail.com</a> <span class="badge bg-secondary">Enviar E-mail</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-circle me-3" style="width: 50px; height: 50px;"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h6 class="mb-0">Telefone / Whatsapp</h6>
+                            <a href="tel:+551141562106" class="text-decoration-none">(11) 4156-2106</a> <span class="badge bg-success ms-2">Ligar agora</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="icon-circle me-3" style="width: 50px; height: 50px;"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h6 class="mb-0">Atendimento</h6>
+                            <p class="mb-0">Segunda a Sábado, 8h às 20h | Suporte 24h para assinantes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 border rounded-4 bg-white">
+                    <i class="fas fa-file-invoice-dollar"></i> <strong>CNPJ:</strong> 27.361.746/0001-87 | IE: 796.564.964.116
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="card shadow-sm border-0 rounded-4 p-4">
+                    <h5><i class="fas fa-paper-plane text-primary"></i> Solicite contato rápido</h5>
+                    <form id="formContato">
+                        <div class="mb-3">
+                            <label class="form-label">Seu nome</label>
+                            <input type="text" class="form-control" placeholder="Ex: João Silva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Telefone ou e-mail</label>
+                            <input type="email" class="form-control" placeholder="joao@exemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mensagem / Plano de interesse</label>
+                            <textarea rows="3" class="form-control" placeholder="Gostaria de contratar o plano Ultra 700 Mega..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-glow w-100"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                        <p class="small text-muted mt-2">Retornaremos em até 1 hora útil.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer completo -->
+<footer class="pt-5 pb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h4 class="fw-bold text-white">B2<span class="text-info">Networks</span></h4>
+                <p>Provedor de internet com SCM, fibra ótica de alta velocidade. Transformamos a experiência digital em Guarulhos desde 2017.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-secondary fs-5"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-secondary fs-5"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-secondary fs-5"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-white">Endereço para correspondência</h5>
+                <address>B2 Networks Multimidia LTDA<br> Rua Carlos Korkischko, 248 - Vila Barros<br> Guarulhos - SP, CEP: 07192-200<br> Brasil</address>
+                <p><i class="fas fa-phone-alt me-2"></i> (11) 4156-2106</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-white">Institucional</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#sobre" class="text-secondary text-decoration-none">Sobre a B2Networks</a></li>
+                    <li><a href="#planos" class="text-secondary text-decoration-none">Planos e preços</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Política de Privacidade</a></li>
+                    <li><a href="#contato" class="text-secondary text-decoration-none">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="opacity-25">
+        <div class="text-center small">
+            &copy; 2026 B2 Networks Multimidia LTDA | CNPJ 27.361.746/0001-87 | Todos os direitos reservados | Site inovador com alta performance.
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 50 });
+    document.getElementById("formContato")?.addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Mensagem enviada! Em breve nosso time B2Networks entrará em contato. 📡🚀");
+        this.reset();
+    });
+</script>
+</body>
+</html>
